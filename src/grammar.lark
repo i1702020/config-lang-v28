@@ -1,0 +1,38 @@
+// Grammar for educational config language – Variant 28
+// Numbers are octal only: 0o[0-7]+ or 0O[0-7]+
+
+start: statement*
+
+?statement: const_decl | value
+
+const_decl: "let" NAME "=" value
+
+?value: NUMBER
+      | dict
+      | expr
+
+dict: "{" [pair ("," pair)* ","?] "}"
+
+pair: NAME ":" value
+
+expr: "@" "(" postfix_expr ")"
+
+postfix_expr: postfix_item+
+
+?postfix_item: NUMBER
+             | NAME
+             | OP_POW
+             | OP_ABS
+             | OP_PLUS
+             | OP_MINUS
+
+NAME: /[a-zA-Z][_a-zA-Z0-9]*/
+NUMBER: /0[oO][0-7]+/
+
+OP_POW: "pow"
+OP_ABS: "abs"
+OP_PLUS: "+"
+OP_MINUS: "-"
+
+%import common.WS
+%ignore WS
